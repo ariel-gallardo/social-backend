@@ -1,0 +1,88 @@
+type User {
+    id: ID!
+    username: String!
+    fullName: String!
+    avatarUrl: String
+    isActive: Boolean!
+}
+
+type Conversation {
+    id: ID!
+    participants: [User!]!
+    messages: [Message!]!
+    lastMessage: Message
+    updatedAt: String!
+}
+
+type Message {
+    id: ID!
+    conversation: Conversation!
+    sender: User!
+    content: String
+    imageUrl: String
+    timestamp: String!
+}
+
+type PeoplePage {
+    items: [User!]!
+    totalElements: Int!
+    totalPages: Int!
+    page: Int!
+    size: Int!
+}
+
+type FriendRequest {
+    id: ID!
+    requester: User!
+    receiver: User!
+    status: String!
+    createdAt: String!
+    updatedAt: String!
+}
+
+type FriendStatus {
+    userId: ID!
+    status: String!
+    isFriend: Boolean!
+    hasPendingRequest: Boolean!
+}
+
+type MessagePage {
+    items: [Message!]!
+    hasMore: Boolean!
+    page: Int!
+    size: Int!
+}
+
+type Query {
+    me: User!
+    getConversations: [Conversation!]!
+    getConversation(id: ID!): Conversation
+    getMessages(conversationId: ID!): [Message!]!
+    getConversationMessagesPage(conversationId: ID!, page: Int = 1, size: Int = 5): MessagePage!
+    getPeople(search: String): [User!]!
+    getPeoplePage(search: String, page: Int = 1, size: Int = 12): PeoplePage!
+    getFriendRequests: [FriendRequest!]!
+    getFriendStatus(userId: ID!): FriendStatus!
+}
+
+type AuthPayload {
+    token: String!
+    user: User!
+}
+
+type Mutation {
+    sendMessage(conversationId: ID!, content: String, imageUrl: String): Message!
+    startConversation(userId: ID!): Conversation!
+    login(username: String!, password: String!): AuthPayload!
+    register(username: String!, password: String!, fullName: String!): AuthPayload!
+    updateProfile(fullName: String!, avatarUrl: String!): User!
+    changePassword(currentPassword: String!, newPassword: String!): Boolean!
+    sendFriendRequest(receiverId: ID!): FriendRequest!
+    cancelFriendRequest(receiverId: ID!): Boolean!
+    acceptFriendRequest(requestId: ID!): FriendRequest!
+    rejectFriendRequest(requestId: ID!): FriendRequest!
+    removeFriend(userId: ID!): Boolean!
+    blockUser(userId: ID!): Boolean!
+    unblockUser(userId: ID!): Boolean!
+}
