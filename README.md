@@ -41,6 +41,13 @@ cp .env.example .env
 | `JWT_SECRET_KEY` | Clave secreta HMAC para firmar JWT (hex, mín 32 bytes) | valor hardcodeado |
 | `JWT_EXPIRATION` | Expiración del token en ms | `86400000` (24 h) |
 | `CORS_ALLOWED_ORIGINS` | Orígenes CORS permitidos, separados por coma | `http://localhost:4200` |
+| `DB_URL` | URL JDBC completa de MySQL | `jdbc:mysql://localhost:3307/social_network_db?createDatabaseIfNotExist=true&serverTimezone=UTC` |
+| `DB_USERNAME` | Usuario MySQL de la app | `social_user` |
+| `DB_PASSWORD` | Contraseña del usuario MySQL | `social_password` |
+| `DB_DRIVER` | Driver JDBC | `com.mysql.cj.jdbc.Driver` |
+| `DB_DIALECT` | Dialecto Hibernate | `org.hibernate.dialect.MySQLDialect` |
+| `MYSQL_DATABASE` | Base creada por Docker MySQL | `social_network_db` |
+| `DB_ROOT_PASSWORD` | Contraseña root MySQL (Docker) | `root` |
 | `AWS_S3_BUCKET` | Nombre del bucket S3 | — |
 | `AWS_S3_REGION` | Región AWS (ej. `us-east-1`) | `us-east-1` |
 | `AWS_S3_ACCESS_KEY` | Access Key ID de AWS IAM | — |
@@ -59,12 +66,14 @@ openssl rand -hex 32
 
 ## Base de datos
 
-El archivo `application.properties` apunta por defecto a:
+El archivo `application.properties` usa variables de entorno (con defaults) para:
 
 ```
-spring.datasource.url=jdbc:mysql://localhost:3307/social_network_db
-spring.datasource.username=root
-spring.datasource.password=root
+spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3307/social_network_db?createDatabaseIfNotExist=true&serverTimezone=UTC}
+spring.datasource.username=${DB_USERNAME:social_user}
+spring.datasource.password=${DB_PASSWORD:social_password}
+spring.datasource.driver-class-name=${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+spring.jpa.properties.hibernate.dialect=${DB_DIALECT:org.hibernate.dialect.MySQLDialect}
 ```
 
 El esquema ahora se versiona con **Flyway**. Las migraciones viven en [src/main/resources/db/migration](src/main/resources/db/migration).
