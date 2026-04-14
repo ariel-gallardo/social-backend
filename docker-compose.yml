@@ -3,10 +3,10 @@ services:
     image: mysql:8.0
     restart: always
     environment:
-      MYSQL_DATABASE: ${MYSQL_DATABASE:social_network_db}
-      MYSQL_USER: ${DB_USERNAME:social_user}
-      MYSQL_PASSWORD: ${DB_PASSWORD:social_password}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-social_network_db}
+      MYSQL_USER: ${DB_USERNAME:-social_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-social_password}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
     ports:
       - '3307:3306'
     volumes:
